@@ -2,7 +2,7 @@
 
 Claude Code'un senin adına verdiği kararları kaydeden ve gösteren eklenti.
 
-1. Claude dosya değiştirdiği bir işi sabit bir formatla (`kayit` bloğu) bitirir.
+1. Claude dosya değiştirdiği bir işi sabit bir formatla (`kayit` bloğu) bitirir. Bu blok sohbette görünmez.
 2. Betik bloğu okur ve kaydeder. Eksik varsa Claude'dan bir kez ister.
 3. Panel projenin mimari haritasını gösterir: bölgeler (arayüz, sunucu gibi) projeye bağlı bir ağaç olarak durur, birine basınca içindeki parçalar aynı görünümle açılır. Turuncu sayı seni bekleyen kararlardır. Bir parçaya basınca ne yaptığını ve orada alınan kararları, bir karara basınca raporunu görürsün: hedefi, seçenekleri, neden bunun seçildiği, avantajı ve dezavantajı.
 4. Karar sayfasındaki hazır sorular hemen sohbete gider, Claude orada cevaplar. "Kendim yazayım" kararı mesaj kutuna koyar, altına yazıp gönderirsin. Tarayıcıdaki panelde yazdığın ise sonraki mesajınla iletilir.

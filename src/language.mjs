@@ -19,6 +19,7 @@ karar konu "ne seçildi"
   modul ses
   konusma 3
 \`\`\`
+Blok sohbette kullanıcıya gösterilmez, yalnızca karar panelinde görünür. Bu yüzden neyin denendiğini, neyin denenmediğini ve kullanıcıdan ne gerektiğini o cümlelerde de söyle.
 Değerleri kullanıcının dilinde, bu işi hiç bilmeyen birine anlatır gibi yaz: tam cümle, günlük kelime, açıklanmamış terim yok.
 secenek: gerçekten mümkün olan 1-3 başka yol, her biri ayrı satır; uydurma. senden: kullanıcıdan gereken, yoksa yok. geri: kolay|zor|olmaz. sor: kullanıcıya soruldu mu, evet|hayir. asama: karar (yapılmadı)|yazildi (yayında değil)|kullanimda. konusma: kararın konuşulduğu son kaç kullanıcı mesajı saklansın. Eski bir kararın yerine geçiyorsa numarasıyla: yerine 5. Eski bir karar ilerlediyse ayrı satır: asama 5 kullanimda.
 Karar sayılır: para, gizlilik, kullanıcının göreceği davranış, geri dönmesi zor iş, kullanıcının hedefinden sapma. Yoksa "karar yok" yaz. Birden çok karar olabilir.

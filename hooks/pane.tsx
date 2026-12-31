@@ -10,6 +10,7 @@ import {
   reviewNext, showSamples, takeBack, UNPLACED,
 } from './pane-data';
 import { generalModules } from './flow';
+import { withoutBlock } from './hide';
 import { branches, fit, HOT, LINK, LINK_HEIGHT, links, rowsOf, sign, TRUNK_SHARE } from './scene';
 import { linesOf, QUICK, stageOf, titleOf, undoOf, waitingFor } from './words';
 
@@ -36,6 +37,11 @@ export const register: Register = (on) => {
     await showSamples($, /^(örnek|ornek|deneme)$/i.test(e.args.trim()));
     const { isPlaced } = await $.ui.open({ id: PANE, title: TITLE });
     return { text: isPlaced ? 'Karar paneli açıldı.' : 'Karar paneli bu pencerede gösterilemiyor.' };
+  });
+
+  on('ui.render', { component: 'AssistantMessage' }, ($, e, next) => {
+    const text = withoutBlock(e.props.text);
+    return next(text === e.props.text ? e : { ...e, props: { ...e.props, text } });
   });
 
   on('turn.complete', async ($, e, next) => {

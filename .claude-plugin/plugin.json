@@ -1,0 +1,9 @@
+{
+  "name": "karar-paneli",
+  "version": "0.1.0",
+  "description": "Claude'un verdiği kararları sabit bir formatla kaydeder, yerel bir panelde gösterir ve yorumlarını geri iletir.",
+  "author": {
+    "name": "Erdem"
+  },
+  "types": "./types/index.d.ts"
+}

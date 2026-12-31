@@ -1,0 +1,12 @@
+{
+  "name": "karar-paneli",
+  "owner": { "name": "Erdem" },
+  "description": "Claude'un verdiği kararları gösteren karar paneli",
+  "plugins": [
+    {
+      "name": "karar-paneli",
+      "source": "./",
+      "description": "Claude'un kararlarını gör, yorumla, takip et."
+    }
+  ]
+}

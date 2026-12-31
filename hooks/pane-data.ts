@@ -12,9 +12,9 @@ const MAKE_MAP = 'Karar paneli için bu projenin mimari haritasını çıkar (ka
 
 const CLOSED = { selected: null, talk: null } as const;
 const FRESH: View = { group: null, marked: null, module: null, ...CLOSED, isLong: false, agreed: null, note: '', sample: false };
-const NONE: Project = { name: '', about: '', groups: [], decisions: [], queue: [] };
+const NONE: Project = { name: '', about: '', groups: [], decisions: [], queue: [], files: [] };
 
-const project = atom({ plugin: 'karar-paneli', key: 'project' } as const, NONE, { shape: 'project-4' });
+const project = atom({ plugin: 'karar-paneli', key: 'project' } as const, NONE, { shape: 'project-5' });
 const view = atom({ plugin: 'karar-paneli', key: 'view' } as const, FRESH, { shape: 'view-10' });
 
 export async function readPane($: EngineInterface): Promise<Project & { now: View }> {
@@ -44,6 +44,18 @@ export async function refresh($: EngineInterface): Promise<Project> {
   const all = (await run($, ['show'])) as Project;
   await update($, project, () => all);
   return all;
+}
+
+let seen = '';
+
+/** Reads everything again when another session, or the browser, has written since the last look. */
+export async function refreshIfChanged($: EngineInterface) {
+  const { files } = await read($, project);
+  const looks = files.map((file) => $.fs.stat(file).then((s) => `${s.size}:${s.mtimeMs}`, () => 'yok'));
+  const now = [...files, ...(await Promise.all(looks))].join('|');
+  if (now === seen) return;
+  await refresh($);
+  seen = now; // Only once it worked, so that a failure is tried again
 }
 
 async function record($: EngineInterface, event: UserEvent) {

@@ -8,11 +8,11 @@
 //   detail          records [{ decision, goal, choice, options }] given on stdin, for older decisions
 //   place           records [{ decision, module, stage }] given on stdin
 import { basename } from 'node:path';
-import { append, readEvents, resetSamples } from './log.mjs';
+import { append, logFile, readEvents, resetSamples } from './log.mjs';
 import { findProject } from './project.mjs';
 import { sampleMap, samples, sampleTalk } from './samples.mjs';
 import { buildState, reviewQueue } from './state.mjs';
-import { moduleIds, readMap, readTalk, writeMap, writeTalk } from './store.mjs';
+import { mapFile, moduleIds, readMap, readTalk, writeMap, writeTalk } from './store.mjs';
 import { toEvent } from './user-event.mjs';
 
 const MAX_SHOWN = 300;
@@ -32,7 +32,8 @@ function show() {
   const decisions = state.decisions.filter((d) => d.project === project).slice(-MAX_SHOWN);
   const queue = reviewQueue(state, project).map((d) => d.id);
   const map = readMap(project);
-  print({ name: basename(project), about: map?.about ?? '', groups: map?.groups ?? [], decisions, queue });
+  const files = [logFile, mapFile(project)];
+  print({ name: basename(project), about: map?.about ?? '', groups: map?.groups ?? [], decisions, queue, files });
 }
 
 const verbs = {

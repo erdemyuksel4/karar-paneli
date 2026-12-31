@@ -32,6 +32,8 @@ Panel iki yerde açılır:
 - Claude'un içinde, sohbetin yanında "Karar" adıyla: bakılacak karar varsa kendiliğinden, ya da `/karar` yazınca. `/karar örnek` tasarımı uydurma kararlarla gösterir.
 - Tarayıcıda: Windows'ta `Kararlar.cmd`, diğerlerinde `node panel/server.mjs --ac`. Adres: http://localhost:4178
 
+Açık panel kendini yeniler: aynı projedeki başka bir oturum karar eklese de birkaç saniye içinde görünür.
+
 ## Bilmen gerekenler
 
 - Kayıtlar eklentide değil, kullanıcı klasöründeki `.karar-paneli` içinde durur. Eklentiyi paylaşınca kararların gitmez.

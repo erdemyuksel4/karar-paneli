@@ -1,4 +1,4 @@
-import { expect, test } from 'claude-code/testing';
+import { expect, mock, test } from 'claude-code/testing';
 
 const PANE = {
   plugin: 'karar-paneli',
@@ -72,7 +72,7 @@ test('goes from the map to a module, a decision and its conversation', async ($,
     }
     const queue = decisions.filter((d) => d.status === 'review').map((d) => d.id).reverse();
     const talk = [{ who: 'user', text: 'kısık olsun' }, { who: 'claude', text: 'Olur.' }];
-    const stdout = JSON.stringify(verb === 'talk' ? talk : { name: 'proje', about: 'proje açıklaması', groups, decisions, queue });
+    const stdout = JSON.stringify(verb === 'talk' ? talk : { name: 'proje', about: 'proje açıklaması', groups, decisions, queue, files: [] });
     return { value: { exitCode: 0, stdout, stderr: '', isStdoutTruncated: false, isStderrTruncated: false } };
   });
 
@@ -147,5 +147,44 @@ test('goes from the map to a module, a decision and its conversation', async ($,
   expect(verbs.at(-1)).toEqual(['show', '']);
   await ui.press({ key: 'make-map' });
   expect(sent[1]).toMatch(/karar-paneli:harita/);
+  await ui.unmount();
+});
+
+test('shows what another session of the project writes, and looks only while it is open', async ($, on) => {
+  const clock = mock.clock(on);
+  let isOpen = false;
+  let size = 1;
+  let shows = 0;
+  const decisions = [decision(1)];
+  on('command.register', () => ({ value: { command: 'karar' } }));
+  on('session.start', (_, e) => ({ cwd: e.cwd }));
+  on('session.cwd', () => ({ value: '/' }));
+  on('ui.open', () => ({ value: { isPlaced: true } }));
+  on('ui.panes', () => ({
+    value: isOpen ? [{ id: 'karar', title: 'Karar', isShown: true, isFocused: false, isPlaced: true }] : [],
+  }));
+  on('fs.stat', () => ({ value: { kind: 'file', size, mtimeMs: 1, isLink: false } }));
+  on('process.run', () => {
+    shows += 1;
+    const stdout = JSON.stringify({ name: 'proje', about: '', groups: GROUPS, decisions, queue: [], files: ['/kayit.jsonl'] });
+    return { value: { exitCode: 0, stdout, stderr: '', isStdoutTruncated: false, isStderrTruncated: false } };
+  });
+
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true });
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' });
+  await clock.advance(9000);
+  expect(shows).toBe(1);
+
+  isOpen = true;
+  await clock.advance(3000);
+  const before = shows;
+  await clock.advance(9000);
+  expect(shows).toBe(before);
+
+  decisions.push(decision(2));
+  size = 2;
+  await clock.advance(3000);
+  expect(shows).toBe(before + 1);
+  expect(await ui.find({ type: 'Text', text: /başlığı 2/ })).toBeDefined();
   await ui.unmount();
 });

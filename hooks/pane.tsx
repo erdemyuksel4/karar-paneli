@@ -6,7 +6,7 @@ import type { Decision, Group, Module, Option } from '../types';
 import { band, BAND_HEIGHT, icon, station } from './art';
 import type { Icon, Tone } from './art';
 import {
-  agree, askForMap, askInChat, change, goTo, openDecision, openGroup, openModule, openTalk, readPane, refresh, writeInChat,
+  agree, askForMap, askInChat, change, goTo, openDecision, openGroup, openModule, openTalk, readPane, refresh, refreshIfChanged, writeInChat,
   reviewNext, showSamples, takeBack, UNPLACED,
 } from './pane-data';
 import { generalModules } from './flow';
@@ -20,13 +20,22 @@ const CARD = 'userMessageBackground';
 const SHORT_LIST = 3;
 const LATEST = 5;
 const EDGE = 'promptBorder';
+const LOOK_EVERY_MS = 3000;
 
 export const register: Register = (on) => {
+  let looking: { cancel: () => void } | undefined;
+
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'karar',
       description: 'Bu projenin kararlarını göster, "örnek" yazarsan uydurma kararlarla',
       aliases: ['kararlar'],
+    });
+    // Decisions belong to the project, so any session may add one while this pane is open
+    looking?.cancel();
+    looking = $.clock.every(LOOK_EVERY_MS, async () => {
+      if (!(await $.ui.panes()).some((pane) => pane.id === PANE)) return;
+      await refreshIfChanged($).catch(() => {}); // The next look tries again
     });
     // Opens by itself only when something waits for the user in this project
     if ((await refresh($)).queue.length) void $.ui.open({ id: PANE, title: TITLE });

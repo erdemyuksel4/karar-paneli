@@ -25,8 +25,11 @@ export type Decision = {
 };
 export type Module = { id: string; name: string; does: string; uses?: string[] };
 export type Group = { name: string; modules: Module[] };
-/** `queue` holds the numbers of what waits for the user, the most pressing first. */
-export type Project = { name: string; about: string; groups: Group[]; decisions: Decision[]; queue: number[] };
+/**
+ * `queue` holds the numbers of what waits for the user, the most pressing first. `files` are what all
+ * this was read from; any session may write to them.
+ */
+export type Project = { name: string; about: string; groups: Group[]; decisions: Decision[]; queue: number[]; files: string[] };
 export type Message = { who: 'user' | 'claude'; text: string };
 /** Which floor of the pane is open: the map, a zone's graph, a module, a decision in it, its conversation. */
 export type View = {

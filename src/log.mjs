@@ -7,7 +7,7 @@ const realDir = process.env.KARAR_PANELI_DIR || join(homedir(), '.karar-paneli')
 // The made-up decisions never mix with the real ones
 const isSample = process.env.KARAR_PANELI_ORNEK === '1';
 export const dataDir = isSample ? join(realDir, 'ornek') : realDir;
-const logFile = join(dataDir, 'kayit.jsonl');
+export const logFile = join(dataDir, 'kayit.jsonl');
 const errorFile = join(dataDir, 'son-hata.json');
 const sessionFile = (id) => join(dataDir, 'oturumlar', `${String(id).replace(/[^\w-]/g, '')}.json`);
 

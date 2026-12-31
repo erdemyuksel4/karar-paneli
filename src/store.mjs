@@ -22,7 +22,8 @@ const write = (folder, name, value) => {
 const mapName = (project) =>
   `${basename(project).replace(/[^\w-]/g, '_')}-${createHash('sha1').update(project).digest('hex').slice(0, 8)}`;
 
-export const readMap = (project) => readJson(join(dataDir, 'haritalar', `${mapName(project)}.json`));
+export const mapFile = (project) => join(dataDir, 'haritalar', `${mapName(project)}.json`);
+export const readMap = (project) => readJson(mapFile(project));
 
 const isText = (value) => typeof value === 'string' && value.trim() !== '';
 

@@ -22,7 +22,7 @@ claude plugin install karar-paneli@karar-paneli
 
 Claude masaüstü uygulamasında: mesaj kutusunun yanındaki + düğmesi, Plugins, Add marketplace. Oraya `erdemyuksel4/karar-paneli` yaz, sonra Add plugin de.
 
-Kurduktan sonra yeni bir oturum aç. Depo gizliyken yalnızca GitHub'da davet edilenler kurabilir; onların bilgisayarında da GitHub girişi yapılmış olmalı.
+Kurduktan sonra yeni bir oturum aç.
 
 Bir kez kurulur, bütün projelerde çalışır; projeye dosya eklemez. Her projenin haritası ve kararları ayrıdır.
 Yeni bir projede `/karar` yaz ve "Haritayı çıkar"a bas: Claude projeyi bir kez okuyup haritayı yazar. Proje değişince "haritayı yenile" demen yeter.
@@ -39,3 +39,7 @@ Panel iki yerde açılır:
 - Bir projede istemiyorsan tarayıcıdaki panelde "Bütün kararlar" altında projeyi seçip "Bu projede kapat" de.
 - Betik kaydın biçimini denetler, doğruluğunu değil. `karar yok` denen işleri "Yapılan işler" altında görürsün.
 - Testler: `node --test` ve `claude plugin test .`
+
+## Lisans
+
+MIT, `LICENSE` dosyasına bak.
